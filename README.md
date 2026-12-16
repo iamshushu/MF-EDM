@@ -7,7 +7,7 @@
 <sup>2</sup> Department of Intelligence and Information, Seoul National University<br>
 `{sooyeoni, eskwon, ggweon}@snu.ac.kr`
 
-**Interspeech 2026 · Oral** · [Paper](https://www.isca-archive.org/interspeech_2026/hwang26_interspeech.html) · [Results](#main-results) · [Setup](#setup) · [Training and evaluation](#training-and-evaluation) · [Citation](#citation)
+**Interspeech 2026 (Oral)** · [Paper](https://www.isca-archive.org/interspeech_2026/hwang26_interspeech.html)
 
 ## Overview
 
