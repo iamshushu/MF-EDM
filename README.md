@@ -1,73 +1,35 @@
-# MF-EDM: Graph-based Multimodal Fusion and Emotional Dynamics Modeling for Emotion Recognition in Conversation
-<p align="center"><b>🎙️ Interspeech 2026</b></p>
+# MF-EDM
 
----
+**Graph-based Multimodal Fusion and Emotional Dynamics Modeling for Emotion Recognition in Conversation**
 
-<p align="center">
-  <b>Sooyeon Hwang</b><sup>1</sup> &nbsp;&middot;&nbsp;
-  <b>Eunseong Kwon</b><sup>2</sup> &nbsp;&middot;&nbsp;
-  <b>Gahgene Gweon</b><sup>1,2,**</sup>
-</p>
+[Sooyeon Hwang](https://iamshushu.github.io/)<sup>1</sup>, Eunseong Kwon<sup>2</sup>, Gahgene Gweon<sup>1,2</sup> (corresponding author)<br>
+<sup>1</sup> Interdisciplinary Program in Artificial Intelligence, Seoul National University<br>
+<sup>2</sup> Department of Intelligence and Information, Seoul National University<br>
+`{sooyeoni, eskwon, ggweon}@snu.ac.kr`
 
-<p align="center">
-  <sup>1</sup>Interdisciplinary Program in Artificial Intelligence, Seoul National University<br/>
-  <sup>2</sup>Department of Intelligence and Information, Seoul National University<br/>
-  ✉️ {sooyeoni, eskwon, ggweon}@snu.ac.kr &nbsp;&nbsp;|&nbsp;&nbsp; ** Corresponding author
-</p>
-
----
+**Interspeech 2026 · Oral** · [Paper](https://www.isca-archive.org/interspeech_2026/hwang26_interspeech.html) · [Results](#main-results) · [Setup](#setup) · [Training and evaluation](#training-and-evaluation) · [Citation](#citation)
 
 ## Overview
-<p align="center">
-  <img width="767" height="355" alt="MF-EDM Overview" src="https://github.com/user-attachments/assets/147c4599-2e90-4559-93d4-26a93e4c479b" />
-</p>
 
+MF-EDM combines text, audio and visual features for each utterance. It then uses two graphs to model how a speaker's emotions persist over time and how other speakers influence them. The classifier predicts an emotion for each utterance.
 
-## ⚙️ Installation
+![MF-EDM architecture with multimodal fusion and two graphs for emotional dynamics](https://github.com/user-attachments/assets/147c4599-2e90-4559-93d4-26a93e4c479b)
 
-```bash
-# Option A — conda (recommended; exact environment)
-conda env create -f environment.yml
-conda activate mf_edm
+## Main results
 
-# Option B — pip
-conda create -n mf_edm python=3.8.20 -y && conda activate mf_edm
-pip install torch==2.4.1 --index-url https://download.pytorch.org/whl/cu121
-pip install torch-geometric==2.6.1
-pip install -r requirements.txt
-```
+Single run with seed `67137`. Both metrics are percentages.
 
-**Requirements:** Python 3.8.20 · PyTorch 2.4.1 · CUDA 12.1 · torch-geometric 2.6.1 · fvcore, thop, torchinfo
+| Dataset | Weighted F1 | Accuracy |
+|---|---:|---:|
+| IEMOCAP | 74.24 | 74.49 |
+| MELD | 67.40 | 68.77 |
+| K-MIND | 74.48 | 77.24 |
+| M3ED | 55.05 | 56.15 |
 
-## 📁 Datasets
+<details>
+<summary>Comparison with reimplemented baselines</summary>
 
-The pre-extracted multimodal features (text, audio, visual) used in this project are adopted from the [M3Net](https://github.com/feiyuchen7/M3NET) project (Chen et al., CVPR 2023) and the [GraphSmile](https://github.com/lijfrank/GraphSmile) project (Li, Wang, and Zeng, 2025). Download the pre-extracted multimodal features:
-- IEMOCAP → place into the `IEMOCAP_features/` folder
-- MELD → place into the `MELD_features/` folder
-- K-MIND → place into the `KMIND_features/` folder
-- M3ED → place into the `M3ED_features/` folder
-
-Raw dataset sources:
-- [IEMOCAP](https://sail.usc.edu/iemocap/)
-- [MELD](https://github.com/SenticNet/MELD)
-- [M3ED](https://github.com/AIM3-RUC/RUCM3ED)
-
-> **K-MIND / M3ED**: place the feature pickle as `KMIND_features/KMIND_features_normalized.pkl` and `M3ED_features/M3ED_features.pkl` respectively. M3ED features follow the [RUCM3ED](https://github.com/AIM3-RUC/RUCM3ED) release; K-MIND is available upon request.
-
-## 🏋️ Training
-Each dataset has a ready-to-run script under `scripts/` with the paper's hyperparameters (Table 2) already set. Single run with fixed seed 67137.
-
-```bash
-bash scripts/train_iemocap.sh
-bash scripts/train_meld.sh
-bash scripts/train_kmind.sh
-bash scripts/train_m3ed.sh
-```
-
-
-## 📊 Main Results
-
-All baselines are reimplemented under the same experimental setting.
+All baselines were reimplemented under the same experimental settings.
 
 | Models              | IEMOCAP w-F1 | IEMOCAP Acc | MELD w-F1 | MELD Acc | K-MIND w-F1 | K-MIND Acc | M3ED w-F1 | M3ED Acc |
 |---------------------|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
@@ -77,7 +39,67 @@ All baselines are reimplemented under the same experimental setting.
 | GraphSmile          | 71.36 | 71.60 | 66.61 | 67.59 | 73.62 | 76.37 | 52.37 | 54.51 |
 | **MF-EDM (Ours)**   | **74.24** | **74.49** | **67.40** | **68.77** | **74.48** | **77.24** | **55.05** | **56.15** |
 
-## 🔧 Argument Highlights
+</details>
+
+## Setup
+
+Run the commands from the repository root. The reference environment uses Python 3.8.20, PyTorch 2.4.1, CUDA 12.1 and PyTorch Geometric 2.6.1.
+
+```bash
+git clone https://github.com/iamshushu/MF-EDM.git
+cd MF-EDM
+conda create -n mf_edm python=3.8.20 -y
+conda activate mf_edm
+python -m pip install torch==2.4.1 --index-url https://download.pytorch.org/whl/cu121
+python -m pip install -r requirements.txt
+python train.py --help
+```
+
+For the original Linux environment, see [environment.yml](environment.yml). After activating that environment, install the packages in [requirements.txt](requirements.txt) as well. The training script imports `torch_geometric`, `fvcore`, `thop` and `torchinfo` at startup.
+
+## Data preparation
+
+The [data loader](dataloader.py) reads pre-extracted features. Prepare only the files for the dataset you want to run. The repository does not include the features or trained weights.
+
+| Dataset | Directory | Required files |
+|---|---|---|
+| [IEMOCAP](https://sail.usc.edu/iemocap/) | `IEMOCAP_features/` | `IEMOCAP_features.pkl` and `iemocap_features_roberta.pkl` |
+| [MELD](https://github.com/SenticNet/MELD) | `MELD_features/` | `MELD_features_raw1.pkl` and `meld_features_roberta.pkl` |
+| K-MIND | `KMIND_features/` | `KMIND_features_normalized.pkl` |
+| [M3ED](https://github.com/AIM3-RUC/RUCM3ED) | `M3ED_features/` | `M3ED_features.pkl` |
+
+See [M3Net](https://github.com/feiyuchen7/M3NET) and [GraphSmile](https://github.com/lijfrank/GraphSmile) for the feature releases used in this work. M3ED follows the [RUCM3ED release](https://github.com/AIM3-RUC/RUCM3ED). K-MIND features are available upon request.
+
+## Training and evaluation
+
+Choose one script. Each sets the model and graph parameters for its dataset. [train.py](train.py) sets the seed to `67137`.
+
+| Dataset | Training command | Checkpoint read by `--testing` |
+|---|---|---|
+| IEMOCAP | `bash scripts/train_iemocap.sh` | `best_model_IEMOCAP.pth` |
+| MELD | `bash scripts/train_meld.sh` | `best_model_MELD.pth` |
+| K-MIND | `bash scripts/train_kmind.sh` | `best_model_KMIND.pth` |
+| M3ED | `bash scripts/train_m3ed.sh` | `best_model_M3ED.pth` |
+
+**Reading the log.** Each epoch reports `test_acc` and `test_fscore`. The final `F-Score` is the highest test weighted F1 across epochs. For a validation-selected comparison, choose the epoch on a separate development split and evaluate once on the held-out test set.
+
+**Checkpoint availability.** The current training loop saves a new best checkpoint only when test w-F1 reaches 74.1 for IEMOCAP, 67.4 for MELD or 74.0 for K-MIND. It does not automatically save an M3ED checkpoint. Check that the file belongs to the intended run before evaluating.
+
+**Evaluating a checkpoint.** Place the matching file in the repository root and add `--testing` to the Python command inside the corresponding script. The shell scripts do not forward extra arguments. For example, with the [IEMOCAP settings](scripts/train_iemocap.sh) and a saved checkpoint, run
+
+```bash
+test -f best_model_IEMOCAP.pth && \
+python -u train.py --base-model GRU --dropout 0.5 --lr 0.0001 --batch-size 32 --epochs 60 \
+  --multi_modal --mm_fusion_mthd concat_DHT --modals avl --Dataset IEMOCAP --norm BN \
+  --num_L 6 --num_K 3 --window_spk 10 --window_spk_f -1 --window_dir 1 --window_dir_f -1 \
+  --epsilon2 1 --epsilon 1 --use_speaker bh --multimodal_node both --graph_type both \
+  --directed_edge avl --single_edge '' --testing
+```
+
+This prints accuracy, weighted F1, the classification report and the confusion matrix. The script also writes intermediate features to `saved_features/`.
+
+<details>
+<summary>Graph and evaluation options</summary>
 
 | Argument            | Description                                                                                                   | Paper notation |
 |---------------------|-----------------------------------------------------------------------------------------------------------------|-----------------|
@@ -99,7 +121,9 @@ All baselines are reimplemented under the same experimental setting.
 | `--testing`         | Run in test mode using a pre-trained model checkpoint.                                                          | — |
 | `--overhead`        | Run FLOP / memory / time analysis (only valid with `--testing`).                                                | — |
 
-## 📚 Citation
+</details>
+
+## Citation
 
 ```bibtex
 @inproceedings{hwang2026mfedm,
